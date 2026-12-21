@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Smart Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>SpendWise</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#transactions">↔ <span>Transactions</span></a>
+      <a class="nav-link" href="#budget">◷ <span>Budget & insights</span></a>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>Build better money habits, one decision at a time.</p>
+      </div>
+      <div class="sidebar-footer">PERSONAL FINANCE<br><span>Beginner project edition</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+          <h1>Overview</h1>
+          <p class="subheading">Here's a snapshot of your finances.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="today" id="todayLabel"></span>
+          <button class="secondary-btn" id="clearAllBtn">Clear all</button>
+          <button class="primary-btn" id="openAddModal">＋ Add transaction</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" id="overview">
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Available balance</span><span class="card-icon">₹</span></div>
+          <h2 id="balanceValue">₹0.00</h2>
+          <p class="card-foot">Income minus expenses</p>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Total income</span><span class="card-icon income-icon">↗</span></div>
+          <h2 id="incomeValue">₹0.00</h2>
+          <p class="card-foot income-foot"><span id="incomeFoot">Money received this month</span><button class="text-btn" id="editIncomeBtn">Edit income</button></p>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Total expenses</span><span class="card-icon expense-icon">↘</span></div>
+          <h2 id="expenseValue">₹0.00</h2>
+          <p class="card-foot">Money spent this month</p>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Monthly budget</span><span class="card-icon budget-icon">◷</span></div>
+          <h2 id="budgetValue">₹0.00</h2>
+          <p class="card-foot"><span id="budgetUsedText">Set a budget to begin</span></p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel budget-panel" id="budget">
+          <div class="panel-heading">
+            <div><p class="eyebrow">MONTHLY PLAN</p><h3>Budget progress</h3></div>
+            <button class="text-btn" id="editBudgetBtn">Edit budget</button>
+          </div>
+          <div class="budget-main">
+            <div class="progress-ring" id="progressRing"><div><strong id="budgetPercent">0%</strong><span>used</span></div></div>
+            <div class="budget-details">
+              <strong id="budgetRemaining">₹0.00 remaining</strong>
+              <p id="budgetMessage">Set a monthly budget to start tracking your spending.</p>
+              <div class="legend"><span class="dot spent-dot"></span> Spent <span class="dot remaining-dot"></span> Remaining</div>
+            </div>
+          </div>
+          <div class="insight-box" id="smartInsight"><span>✦</span><p>Add a few transactions and SpendWise will generate a simple spending insight.</p></div>
+        </article>
+
+        <article class="panel category-panel">
+          <div class="panel-heading"><div><p class="eyebrow">WHERE IT GOES</p><h3>Spending by category</h3></div></div>
+          <div id="categoryBreakdown" class="category-list"><p class="empty-state">Your category breakdown will appear here.</p></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading">
+          <div><p class="eyebrow">RECENT ACTIVITY</p><h3>Transactions</h3></div>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search transactions..." aria-label="Search transactions">
+            <select id="typeFilter" aria-label="Filter transaction type">
+              <option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="amount-col">AMOUNT</th><th></th></tr></thead>
+            <tbody id="transactionRows"><tr><td colspan="6" class="empty-state">No transactions yet. Add your first transaction to get started.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="page-footer">SpendWise · A beginner-friendly personal finance project · Your data stays in this browser.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="transactionModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">RECORD ACTIVITY</p><h2 id="modalTitle">Add transaction</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="transactionForm">
+        <label>Description<input id="description" type="text" placeholder="e.g. Lunch with friends" maxlength="50" required></label>
+        <div class="form-row">
+          <label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+          <label>Type<select id="transactionType"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Category<select id="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Education</option><option>Entertainment</option><option>Bills</option><option>Health</option><option>Salary</option><option>Other</option></select></label>
+          <label>Date<input id="transactionDate" type="date" required></label>
+        </div>
+        <p class="form-error" id="formError"></p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save transaction</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
